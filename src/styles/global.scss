@@ -1,0 +1,145 @@
+@use './variables' as *;
+
+@font-face {
+  font-family: 'Rabar_021';
+  src:
+    url('/fonts/Rabar_021.woff') format('woff'),
+    url('/fonts/Rabar_021.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rabar_022';
+  src:
+    url('/fonts/Rabar_022.woff') format('woff'),
+    url('/fonts/Rabar_022.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  color: $text-primary;
+  background-color: $bg-alabaster;
+  background-image:
+    radial-gradient(52rem 52rem at 12% 6%, rgba(245, 158, 11, 0.08), transparent 65%),
+    radial-gradient(46rem 46rem at 88% 16%, rgba(217, 119, 6, 0.06), transparent 62%),
+    radial-gradient(54rem 54rem at 50% 60%, rgba(255, 247, 237, 0.55), transparent 68%),
+    linear-gradient(165deg, $bg-stone 0%, $bg-alabaster 55%, $bg-warm-tint 100%);
+  background-attachment: fixed;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang='ckb'],
+html[lang='kmr-Arab'],
+html[lang='ckb'] body,
+html[lang='kmr-Arab'] body {
+  font-family: $font-ku-body;
+}
+
+html[lang='ckb'] h1,
+html[lang='ckb'] h2,
+html[lang='ckb'] h3,
+html[lang='ckb'] h4,
+html[lang='ckb'] h5,
+html[lang='ckb'] h6,
+html[lang='ckb'] .home-header__brand-name,
+html[lang='ckb'] .home-header__drawer-title,
+html[lang='ckb'] .inner-header__brand,
+html[lang='ckb'] .wallet-pass__guest-name,
+html[lang='ckb'] .zerin-map-popup strong,
+html[lang='kmr-Arab'] h1,
+html[lang='kmr-Arab'] h2,
+html[lang='kmr-Arab'] h3,
+html[lang='kmr-Arab'] h4,
+html[lang='kmr-Arab'] h5,
+html[lang='kmr-Arab'] h6,
+html[lang='kmr-Arab'] .home-header__brand-name,
+html[lang='kmr-Arab'] .home-header__drawer-title,
+html[lang='kmr-Arab'] .inner-header__brand,
+html[lang='kmr-Arab'] .wallet-pass__guest-name,
+html[lang='kmr-Arab'] .zerin-map-popup strong {
+  font-family: $font-ku-heading;
+}
+
+html[lang='ckb'] h1 *,
+html[lang='ckb'] h2 *,
+html[lang='ckb'] h3 *,
+html[lang='ckb'] h4 *,
+html[lang='ckb'] h5 *,
+html[lang='ckb'] h6 *,
+html[lang='kmr-Arab'] h1 *,
+html[lang='kmr-Arab'] h2 *,
+html[lang='kmr-Arab'] h3 *,
+html[lang='kmr-Arab'] h4 *,
+html[lang='kmr-Arab'] h5 *,
+html[lang='kmr-Arab'] h6 * {
+  font-family: inherit;
+}
+
+html[lang='ar'] body {
+  font-family: $font-ar;
+}
+
+html[lang='en'] body,
+[dir='ltr'] body {
+  font-family: $font-ltr;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 0.125rem solid $accent-gold;
+  outline-offset: 0.15rem;
+}
+
+@media (max-width: 30rem) {
+  body {
+    background-attachment: scroll;
+  }
+}

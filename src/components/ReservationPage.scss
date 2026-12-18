@@ -1,0 +1,487 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.reservation-page {
+  @include full-section;
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+
+  &__top-alert {
+    @include apple-glass(rgba(254, 226, 226, 0.96), $radius-pill);
+    position: fixed;
+    top: 5.2rem;
+    inset-inline: 0;
+    margin-inline: auto;
+    z-index: $z-overlay;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    border-color: rgba(220, 38, 38, 0.32);
+    padding: 0.55rem 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: $danger;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 0.75rem 2rem rgba(220, 38, 38, 0.16);
+  }
+
+  &__alert-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__alert-text {
+    line-height: 1.35;
+  }
+
+  &__alert-close {
+    border: none;
+    background: rgba(220, 38, 38, 0.12);
+    color: $danger;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: $radius-pill;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  &__alert-close-icon {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  &__eyebrow {
+    @include apple-glass(rgba(255, 255, 255, 0.78), $radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $accent-gold-dark;
+  }
+
+  &__eyebrow-icon {
+    width: 0.88rem;
+    height: 0.88rem;
+  }
+
+  &__title {
+    font-size: clamp(1.8rem, 2.8vw, 2.55rem);
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__subtitle {
+    font-size: 0.98rem;
+    color: $text-secondary;
+    max-width: 42rem;
+  }
+}
+
+.reservation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.reservation-card {
+  @include apple-glass($glass-bg, $radius-glass);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  &__two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__label-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: $accent-gold;
+  }
+
+  &__zone-switch,
+  &__occasion-switch {
+    @include segmented-track(3);
+    @include segmented-positions(2);
+
+    .segmented-thumb {
+      @include segmented-thumb(3);
+    }
+  }
+
+  &__zone-btn {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    padding: 0.58rem 0.45rem;
+    border-radius: $radius-pill;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: $text-secondary;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &.is-active {
+      color: $text-primary;
+    }
+  }
+
+  &__zone-icon {
+    width: 0.92rem;
+    height: 0.92rem;
+    color: $accent-gold-dark;
+    flex-shrink: 0;
+  }
+
+  &__hint {
+    font-size: 0.8rem;
+    color: $text-muted;
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__pill {
+    @include apple-glass(rgba(255, 255, 255, 0.78), $radius-pill);
+    padding: 0.45rem 0.92rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: $text-secondary;
+    cursor: pointer;
+
+    &.is-active {
+      background: $accent-gold-soft;
+      border-color: $accent-gold-border;
+      color: $accent-gold-dark;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    border-radius: 0.95rem;
+    border: 0.0625rem solid rgba(29, 29, 31, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    color: $text-primary;
+  }
+
+  &__error {
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.9rem;
+    background: rgba(254, 226, 226, 0.92);
+    border: 0.0625rem solid rgba(220, 38, 38, 0.25);
+    color: $danger;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__error-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__submit {
+    @include glass-button-primary;
+    width: 100%;
+    margin-top: auto;
+  }
+}
+
+.wallet-pass-wrap {
+  display: flex;
+  align-items: stretch;
+}
+
+.wallet-pass {
+  @include apple-glass(rgba(255, 255, 255, 0.82), 1.75rem);
+  width: 100%;
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  background-image:
+    radial-gradient(24rem 24rem at 90% 10%, rgba(217, 119, 6, 0.14), transparent 60%),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(250, 248, 245, 0.78) 100%);
+
+  &.is-confirmed {
+    border-color: rgba(217, 119, 6, 0.45);
+    box-shadow: 0 1.25rem 3rem rgba(217, 119, 6, 0.14);
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__monogram {
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 0.95rem;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.18rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, $accent-gold-light 0%, $accent-gold 60%, $accent-gold-dark 100%);
+  }
+
+  &__kicker {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $accent-gold-dark;
+  }
+
+  &__brand {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__code {
+    @include apple-glass(rgba(255, 255, 255, 0.95), $radius-pill);
+    padding: 0.38rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: $accent-gold-dark;
+    white-space: nowrap;
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    align-self: flex-start;
+    padding: 0.4rem 0.85rem;
+    border-radius: $radius-pill;
+    background: $emerald-soft;
+    color: $emerald-dark;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  &__status-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  &__guest-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.9rem 1.05rem;
+    border-radius: 1.15rem;
+    background: rgba(255, 255, 255, 0.76);
+    border: 0.0625rem solid rgba(255, 255, 255, 0.92);
+  }
+
+  &__guest-label {
+    font-size: 0.75rem;
+    color: $text-muted;
+    font-weight: 600;
+  }
+
+  &__guest-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  &__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 0.0625rem solid rgba(255, 255, 255, 0.9);
+
+    &--wide {
+      grid-column: span 2;
+    }
+  }
+
+  &__detail-label {
+    font-size: 0.74rem;
+    color: $text-muted;
+    font-weight: 600;
+  }
+
+  &__detail-val {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__divider {
+    border-top: 0.125rem dashed rgba(29, 29, 31, 0.14);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  &__location {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__whatsapp-btn {
+    @include glass-button-primary;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 0.55rem 1.35rem rgba(22, 163, 74, 0.24);
+    padding: 0.6rem 1.15rem;
+    font-size: 0.85rem;
+  }
+
+  &__whatsapp-icon {
+    width: 0.98rem;
+    height: 0.98rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .reservation-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .reservation-page {
+    padding-top: 1.25rem;
+    padding-bottom: 3.75rem;
+
+    &__top-alert {
+      top: 5.5rem;
+      font-size: 0.76rem;
+      padding: 0.48rem 0.8rem;
+    }
+
+    &__title {
+      font-size: 1.42rem;
+    }
+
+    &__subtitle {
+      font-size: 0.84rem;
+    }
+  }
+
+  .reservation-card {
+    padding: 1.1rem;
+
+    &__zone-btn {
+      font-size: 0.72rem;
+      padding: 0.46rem 0.2rem;
+      white-space: nowrap;
+    }
+
+    &__pill {
+      font-size: 0.76rem;
+      padding: 0.38rem 0.72rem;
+      white-space: nowrap;
+    }
+
+    &__submit {
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+  }
+
+  .wallet-pass {
+    padding: 1.15rem;
+
+    &__brand {
+      font-size: 0.86rem;
+    }
+
+    &__guest-name {
+      font-size: 1.02rem;
+    }
+
+    &__whatsapp-btn {
+      font-size: 0.78rem;
+      padding: 0.52rem 0.95rem;
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (max-width: 36rem) {
+  .reservation-card {
+    &__two-col {
+      grid-template-columns: 1fr;
+    }
+
+    &__zone-icon {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,688 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.menu-page {
+  @include full-section;
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  &__eyebrow {
+    @include apple-glass(rgba(255, 255, 255, 0.78), $radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $accent-gold-dark;
+  }
+
+  &__eyebrow-icon {
+    width: 0.88rem;
+    height: 0.88rem;
+  }
+
+  &__title {
+    font-size: clamp(1.85rem, 3vw, 2.65rem);
+    font-weight: 800;
+    color: $text-primary;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 0.98rem;
+    color: $text-secondary;
+    max-width: 44rem;
+  }
+}
+
+.menu-chapter-bar {
+  @include apple-glass(rgba(255, 255, 255, 0.84), 1.35rem);
+  position: sticky;
+  top: 4.5rem;
+  z-index: $z-sticky-menu;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+
+  &__tabs {
+    @include segmented-track(6);
+    @include segmented-positions(5);
+    flex: 1 1 36rem;
+    min-width: 0;
+
+    .segmented-thumb {
+      @include segmented-thumb(6);
+    }
+  }
+
+  &__tab {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    padding: 0.42rem 0.55rem;
+    border-radius: $radius-pill;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $text-secondary;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    transition: color 0.2s ease;
+
+    &.is-active {
+      color: $text-primary;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex: 0 1 auto;
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    border: 0.0625rem solid rgba(29, 29, 31, 0.08);
+    border-radius: $radius-pill;
+    padding-inline: 0.8rem;
+    min-width: 14rem;
+    height: 2.3rem;
+  }
+
+  &__search-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: $text-muted;
+    flex-shrink: 0;
+  }
+
+  &__search-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding-inline: 0.45rem;
+    font-size: 0.84rem;
+    color: $text-primary;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__clear-btn {
+    border: none;
+    background: rgba(29, 29, 31, 0.08);
+    border-radius: $radius-pill;
+    width: 1.35rem;
+    height: 1.35rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  &__clear-icon {
+    width: 0.78rem;
+    height: 0.78rem;
+  }
+
+  &__sort-wrap {
+    position: relative;
+  }
+
+  &__sort-trigger {
+    @include apple-glass(rgba(255, 255, 255, 0.92), $radius-pill);
+    border-color: rgba(29, 29, 31, 0.08);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.3rem;
+    padding-inline: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $text-primary;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.04);
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &.is-open {
+      background: #ffffff;
+      border-color: $accent-gold-border;
+    }
+  }
+
+  &__sort-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: $accent-gold-dark;
+    flex-shrink: 0;
+  }
+
+  &__sort-value {
+    white-space: nowrap;
+  }
+
+  &__sort-chevron {
+    width: 0.9rem;
+    height: 0.9rem;
+    color: $text-muted;
+    transition: transform 0.22s ease;
+
+    &[data-open='true'] {
+      transform: rotate(180deg);
+      color: $accent-gold-dark;
+    }
+  }
+
+  &__sort-menu {
+    @include apple-glass(rgba(255, 255, 255, 0.96), 1.15rem);
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    inset-inline-end: 0;
+    min-width: 12.5rem;
+    padding: 0.38rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: $z-overlay;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.12);
+  }
+
+  &__sort-option {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 0.52rem 0.75rem;
+    border-radius: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: $text-primary;
+    cursor: pointer;
+    text-align: start;
+    transition: background 0.18s ease, color 0.18s ease;
+
+    &:hover {
+      background: rgba(29, 29, 31, 0.05);
+    }
+
+    &.is-active {
+      background: $accent-gold-soft;
+      color: $accent-gold-dark;
+      font-weight: 700;
+    }
+  }
+
+  &__sort-check {
+    width: 0.92rem;
+    height: 0.92rem;
+    color: $accent-gold-dark;
+    flex-shrink: 0;
+  }
+}
+
+.menu-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  margin-top: 0.5rem;
+}
+
+.menu-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  scroll-margin-top: 9.25rem;
+
+  &__header {
+    @include apple-glass($glass-bg, 1.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    padding: 0.9rem 1.25rem;
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  &__icon-wrap {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.85rem;
+    display: grid;
+    place-items: center;
+    background: $accent-gold-soft;
+    border: 0.0625rem solid $accent-gold-border;
+    color: $accent-gold-dark;
+    flex-shrink: 0;
+  }
+
+  &__icon {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  &__title {
+    font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__subtitle {
+    font-size: 0.84rem;
+    color: $text-secondary;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.78rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__note-icon {
+    width: 0.8rem;
+    height: 0.8rem;
+    color: $accent-gold;
+  }
+
+  &__count {
+    @include apple-glass(rgba(255, 255, 255, 0.92), $radius-pill);
+    padding: 0.32rem 0.82rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $accent-gold-dark;
+  }
+
+  &--breakfast .menu-chapter__icon-wrap {
+    background: $cat-breakfast-bg;
+    color: $cat-breakfast-accent;
+  }
+
+  &--mains .menu-chapter__icon-wrap {
+    background: $cat-mains-bg;
+    color: $cat-mains-accent;
+  }
+
+  &--burgers .menu-chapter__icon-wrap {
+    background: $cat-burgers-bg;
+    color: $cat-burgers-accent;
+  }
+
+  &--coffee .menu-chapter__icon-wrap {
+    background: $cat-coffee-bg;
+    color: $cat-coffee-accent;
+  }
+
+  &--desserts .menu-chapter__icon-wrap {
+    background: $cat-desserts-bg;
+    color: $cat-desserts-accent;
+  }
+}
+
+.menu-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.menu-row {
+  @include apple-glass($glass-bg, $radius-glass);
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  cursor: pointer;
+  transition: box-shadow 0.24s ease, background 0.24s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: $glass-shadow-hover;
+  }
+
+  &__thumb {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 1.1rem;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 0.0625rem solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.08);
+  }
+
+  &__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: $text-primary;
+    line-height: 1.3;
+  }
+
+  &__badge {
+    padding: 0.16rem 0.55rem;
+    border-radius: $radius-pill;
+    background: $accent-gold-soft;
+    border: 0.0625rem solid $accent-gold-border;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $accent-gold-dark;
+    white-space: nowrap;
+  }
+
+  &__desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: $text-secondary;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__specs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.1rem;
+  }
+
+  &__spec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $text-muted;
+  }
+
+  &__spec-icon {
+    width: 0.78rem;
+    height: 0.78rem;
+    color: $accent-gold;
+  }
+
+  &__action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  &__price {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: $text-primary;
+    white-space: nowrap;
+  }
+
+  &__btn {
+    @include apple-glass(rgba(255, 255, 255, 0.92), $radius-pill);
+    border-color: $accent-gold-border;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $accent-gold-dark;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: $accent-gold;
+      color: #ffffff;
+    }
+  }
+
+  &__btn-icon {
+    width: 0.82rem;
+    height: 0.82rem;
+  }
+}
+
+.menu-empty {
+  @include apple-glass($glass-bg, $radius-glass);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  &__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  &__hint {
+    font-size: 0.9rem;
+    color: $text-secondary;
+  }
+
+  &__btn {
+    @include glass-button-primary;
+    margin-top: 0.35rem;
+  }
+}
+
+@media (max-width: 68rem) {
+  .menu-rows {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-chapter-bar {
+    top: 5.75rem;
+
+    &__tabs {
+      flex: 1 1 100%;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 0.25rem;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      .segmented-thumb {
+        display: none;
+      }
+    }
+
+    &__tab {
+      flex: 0 0 auto;
+      padding: 0.4rem 0.8rem;
+
+      &.is-active {
+        background: rgba(255, 255, 255, 0.95);
+        color: $text-primary;
+        box-shadow: 0 0.2rem 0.65rem rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    &__controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    &__search {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  .menu-page {
+    padding-top: 1.25rem;
+    padding-bottom: 3.75rem;
+    gap: 1.35rem;
+
+    &__title {
+      font-size: 1.42rem;
+    }
+
+    &__subtitle {
+      font-size: 0.84rem;
+    }
+  }
+
+  .menu-chapter-bar {
+    top: 5.15rem;
+    padding: 0.4rem 0.5rem;
+
+    &__tab {
+      font-size: 0.74rem;
+      padding: 0.34rem 0.65rem;
+    }
+
+    &__controls {
+      gap: 0.4rem;
+    }
+
+    &__search {
+      height: 2.05rem;
+    }
+
+    &__search-input {
+      font-size: 0.78rem;
+    }
+
+    &__sort-trigger {
+      height: 2.05rem;
+      padding-inline: 0.68rem;
+      font-size: 0.76rem;
+    }
+  }
+
+  .menu-chapters {
+    gap: 2.5rem;
+  }
+
+  .menu-chapter {
+    scroll-margin-top: 10.75rem;
+
+    &__header {
+      padding: 0.75rem 0.95rem;
+    }
+
+    &__title {
+      font-size: 0.96rem;
+    }
+
+    &__subtitle {
+      font-size: 0.75rem;
+    }
+
+    &__note {
+      font-size: 0.68rem;
+      padding: 0.24rem 0.62rem;
+    }
+
+    &__count {
+      font-size: 0.7rem;
+      padding: 0.24rem 0.65rem;
+    }
+  }
+
+  .menu-row {
+    padding: 0.78rem;
+    gap: 0.75rem;
+
+    &__thumb {
+      width: 4.35rem;
+      height: 4.35rem;
+    }
+
+    &__title {
+      font-size: 0.88rem;
+    }
+
+    &__badge {
+      font-size: 0.66rem;
+    }
+
+    &__desc {
+      font-size: 0.76rem;
+    }
+
+    &__price {
+      font-size: 0.86rem;
+    }
+
+    &__btn {
+      padding: 0.32rem 0.6rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+  }
+}

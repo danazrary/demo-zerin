@@ -1,0 +1,765 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.home-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero {
+  @include full-section;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding-top: 2.25rem;
+  padding-bottom: 4.5rem;
+  scroll-margin-top: 5.5rem;
+
+  &__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.45rem;
+  }
+
+  &__status-pill {
+    @include apple-glass(rgba(255, 255, 255, 0.8), $radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__status-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: $radius-pill;
+    background: $emerald;
+    box-shadow: 0 0 0 0.22rem $emerald-soft;
+    animation: zerinHeroPulse 2.2s ease-in-out infinite;
+  }
+
+  &__title {
+    font-size: clamp(2.15rem, 3.8vw, 3.55rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+  }
+
+  &__description {
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.75;
+    color: $text-secondary;
+    max-width: 38rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.35rem;
+  }
+
+  &__btn-primary {
+    @include glass-button-primary;
+  }
+
+  &__btn-secondary {
+    @include glass-button-secondary;
+  }
+
+  &__btn-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  &__visual {
+    position: relative;
+    width: 100%;
+  }
+
+  &__image-frame {
+    @include apple-glass(rgba(255, 255, 255, 0.55), $radius-hero-img);
+    padding: 0.5rem;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: clamp(20rem, 60vh, 35rem);
+    object-fit: cover;
+    border-radius: calc($radius-hero-img - 0.35rem);
+  }
+
+  &__float-card {
+    @include apple-glass(rgba(255, 255, 255, 0.84), 1.15rem);
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.05rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: $text-primary;
+    z-index: 2;
+
+    &--rating {
+      top: 1.35rem;
+      inset-inline-start: 1.35rem;
+    }
+
+    &--location {
+      bottom: 1.35rem;
+      inset-inline-end: 1.35rem;
+    }
+  }
+
+  &__float-icon {
+    width: 1rem;
+    height: 1rem;
+    color: $accent-gold;
+    flex-shrink: 0;
+  }
+}
+
+.home-section {
+  @include full-section;
+  padding-top: 3.5rem;
+  padding-bottom: 4.5rem;
+  scroll-margin-top: 5.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  &--last {
+    padding-bottom: 5.5rem;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  &__eyebrow {
+    @include apple-glass(rgba(255, 255, 255, 0.78), $radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: $accent-gold-dark;
+    margin-bottom: 0.55rem;
+  }
+
+  &__eyebrow-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  &__title {
+    font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+    font-weight: 800;
+    color: $text-primary;
+    line-height: 1.22;
+    margin-bottom: 0.4rem;
+  }
+
+  &__subtitle {
+    font-size: 0.98rem;
+    color: $text-secondary;
+    max-width: 42rem;
+  }
+
+  &__order-cta {
+    @include glass-button-primary;
+    padding: 0.72rem 1.4rem;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  &__cta-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &__bottom-cta {
+    display: flex;
+    justify-content: flex-start;
+  }
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.glass-story-card {
+  @include apple-glass($glass-bg, $radius-glass);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-0.22rem);
+    box-shadow: $glass-shadow-hover;
+  }
+
+  &__icon-wrap {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.95rem;
+    display: grid;
+    place-items: center;
+    background: $accent-gold-soft;
+    border: 0.0625rem solid $accent-gold-border;
+    color: $accent-gold-dark;
+  }
+
+  &__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__body {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: $text-secondary;
+  }
+}
+
+.reviews-summary-pill {
+  @include apple-glass(rgba(255, 255, 255, 0.85), $radius-pill);
+  padding: 0.55rem 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-color: $accent-gold-border;
+
+  &__score {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: $accent-gold-dark;
+    white-space: nowrap;
+  }
+
+  &__meta {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.review-glass-card {
+  @include apple-glass($glass-bg, $radius-glass);
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__stars {
+    display: inline-flex;
+    gap: 0.2rem;
+  }
+
+  &__star {
+    width: 0.95rem;
+    height: 0.95rem;
+    color: $accent-gold;
+    fill: $accent-gold;
+  }
+
+  &__quote-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: rgba(217, 119, 6, 0.35);
+  }
+
+  &__quote {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: $text-secondary;
+    margin-bottom: auto;
+  }
+
+  &__footer {
+    padding-top: 0.75rem;
+    border-top: 0.0625rem solid rgba(29, 29, 31, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  &__name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__visit {
+    font-size: 0.78rem;
+    color: $text-muted;
+  }
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.feature-glass-card {
+  @include apple-glass($glass-bg, $radius-glass);
+  padding: 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+
+  &:hover {
+    transform: translateY(-0.22rem);
+    box-shadow: $glass-shadow-hover;
+  }
+
+  &__icon-wrap {
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 0.88rem;
+    display: grid;
+    place-items: center;
+    background: $accent-gold-soft;
+    border: 0.0625rem solid $accent-gold-border;
+    color: $accent-gold-dark;
+  }
+
+  &__icon {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__body {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: $text-secondary;
+  }
+}
+
+.location-split-glass {
+  @include apple-glass($glass-bg, $radius-hero-img);
+  padding: 0.85rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 1.25rem;
+  align-items: stretch;
+
+  &__info {
+    @include apple-glass(rgba(255, 255, 255, 0.82), $radius-glass);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  &__badge {
+    width: 2.65rem;
+    height: 2.65rem;
+    border-radius: 0.9rem;
+    display: grid;
+    place-items: center;
+    background: $accent-gold-soft;
+    border: 0.0625rem solid $accent-gold-border;
+    color: $accent-gold-dark;
+    flex-shrink: 0;
+  }
+
+  &__badge-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  &__heading {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  &__row-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: $accent-gold-dark;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.76rem;
+    color: $text-muted;
+  }
+
+  &__val {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__maps-btn {
+    @include glass-button-primary;
+    width: 100%;
+  }
+
+  &__maps-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &__map {
+    width: 100%;
+    min-height: 24rem;
+    border-radius: $radius-glass;
+    overflow: hidden;
+    z-index: 1;
+  }
+}
+
+.zerin-map-pin {
+  background: transparent;
+  border: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-pill;
+    background: rgba(217, 119, 6, 0.26);
+    animation: zerinPinPulse 2s ease-out infinite;
+  }
+
+  &__core {
+    position: relative;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-pill;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, $accent-gold-light 0%, $accent-gold 60%, $accent-gold-dark 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 0.125rem solid #ffffff;
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28);
+  }
+}
+
+.zerin-map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: center;
+  padding: 0.15rem;
+
+  strong {
+    font-size: 0.9rem;
+    color: $text-primary;
+  }
+
+  span {
+    font-size: 0.78rem;
+    color: $text-secondary;
+  }
+}
+
+.home-scroll-cue {
+  @include apple-glass(rgba(255, 255, 255, 0.85), $radius-pill);
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: $z-cue;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: $text-primary;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.1);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.96);
+    color: $accent-gold-dark;
+  }
+
+  &[data-hidden='true'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 1rem);
+  }
+}
+
+@keyframes zerinHeroPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0.2rem $emerald-soft;
+  }
+  50% {
+    box-shadow: 0 0 0 0.42rem rgba(16, 185, 129, 0.04);
+  }
+}
+
+@keyframes zerinPinPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 68rem) {
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 60rem) {
+  .home-hero {
+    min-height: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    &__image {
+      height: 19rem;
+    }
+  }
+
+  .about-grid,
+  .reviews-grid,
+  .location-split-glass {
+    grid-template-columns: 1fr;
+  }
+
+  .location-split-glass__map {
+    min-height: 19rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .home-hero {
+    padding-top: 1.25rem;
+    padding-bottom: 2.5rem;
+
+    &__content {
+      gap: 1rem;
+    }
+
+    &__status-pill {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    &__title {
+      font-size: 1.65rem;
+    }
+
+    &__description {
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    &__btn-primary,
+    &__btn-secondary {
+      padding: 0.62rem 1rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    &__image {
+      height: 16.5rem;
+    }
+
+    &__float-card {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.74rem;
+    }
+  }
+
+  .home-section {
+    padding-top: 2.25rem;
+    padding-bottom: 3rem;
+    gap: 1.35rem;
+
+    &--last {
+      padding-bottom: 4rem;
+    }
+
+    &__eyebrow {
+      padding: 0.28rem 0.72rem;
+      font-size: 0.72rem;
+    }
+
+    &__title {
+      font-size: 1.32rem;
+    }
+
+    &__subtitle {
+      font-size: 0.84rem;
+    }
+
+    &__order-cta {
+      padding: 0.56rem 1rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+  }
+
+  .glass-story-card,
+  .review-glass-card,
+  .feature-glass-card {
+    padding: 1.15rem;
+
+    &__title {
+      font-size: 0.94rem;
+    }
+
+    &__body,
+    &__quote {
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+  }
+
+  .reviews-summary-pill {
+    padding: 0.42rem 0.85rem;
+    gap: 0.5rem;
+
+    &__score {
+      font-size: 0.94rem;
+    }
+
+    &__meta {
+      font-size: 0.74rem;
+    }
+  }
+
+  .location-split-glass {
+    padding: 0.6rem;
+
+    &__info {
+      padding: 1.1rem;
+      gap: 0.95rem;
+    }
+
+    &__heading {
+      font-size: 1rem;
+    }
+
+    &__val {
+      font-size: 0.82rem;
+    }
+
+    &__maps-btn {
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+  }
+
+  .home-scroll-cue {
+    bottom: 0.9rem;
+    padding: 0.42rem 0.92rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 36rem) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero {
+    &__actions {
+      width: 100%;
+    }
+
+    &__btn-primary,
+    &__btn-secondary {
+      flex: 1 1 auto;
+    }
+  }
+}

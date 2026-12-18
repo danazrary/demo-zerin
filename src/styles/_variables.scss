@@ -1,0 +1,57 @@
+// Apple iOS Soft Glassmorphism Design Tokens
+$bg-alabaster: #f5f5f7;
+$bg-stone: #faf8f5;
+$bg-warm-tint: #f3ede3;
+
+$accent-gold: #d97706;
+$accent-gold-dark: #b45309;
+$accent-gold-light: #f59e0b;
+$accent-gold-soft: rgba(217, 119, 6, 0.11);
+$accent-gold-border: rgba(217, 119, 6, 0.26);
+
+$text-primary: #1d1d1f;
+$text-secondary: #515154;
+$text-muted: #6e6e73;
+
+$emerald: #10b981;
+$emerald-soft: rgba(16, 185, 129, 0.14);
+$emerald-dark: #047857;
+$amber-soft: rgba(245, 158, 11, 0.14);
+$danger: #dc2626;
+$danger-soft: rgba(220, 38, 38, 0.1);
+
+$cat-breakfast-bg: rgba(245, 158, 11, 0.1);
+$cat-breakfast-accent: #b45309;
+$cat-mains-bg: rgba(217, 119, 6, 0.1);
+$cat-mains-accent: #9a3412;
+$cat-burgers-bg: rgba(234, 88, 12, 0.1);
+$cat-burgers-accent: #c2410c;
+$cat-coffee-bg: rgba(5, 150, 105, 0.1);
+$cat-coffee-accent: #047857;
+$cat-desserts-bg: rgba(225, 29, 72, 0.09);
+$cat-desserts-accent: #be123c;
+
+$glass-bg: rgba(255, 255, 255, 0.74);
+$glass-bg-strong: rgba(255, 255, 255, 0.9);
+$glass-bg-subtle: rgba(255, 255, 255, 0.58);
+$glass-border: rgba(255, 255, 255, 0.85);
+$glass-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.06);
+$glass-shadow-hover: 0 1.15rem 2.5rem rgba(29, 29, 31, 0.095);
+
+$font-ku-body: 'Rabar_021', 'Vazirmatn', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-ku-heading: 'Rabar_022', 'Vazirmatn', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-ar: 'Vazirmatn', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-rtl: $font-ku-body;
+$font-ltr: 'Jost', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+$radius-glass: 1.5rem;
+$radius-hero-img: 2rem;
+$radius-card-inner: 1.125rem;
+$radius-pill: 999rem;
+
+$z-base: 1;
+$z-sticky-menu: 40;
+$z-cue: 50;
+$z-navbar: 60;
+$z-overlay: 90;
+$z-modal: 100;

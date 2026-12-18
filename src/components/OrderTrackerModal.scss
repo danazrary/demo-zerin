@@ -1,0 +1,460 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.tracker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background: rgba(29, 29, 31, 0.34);
+  backdrop-filter: blur(0.6rem);
+  -webkit-backdrop-filter: blur(0.6rem);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.tracker-modal {
+  @include apple-glass(rgba(255, 255, 255, 0.92), 1.75rem);
+  width: 100%;
+  max-width: 38rem;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+    border-bottom: 0.0625rem solid rgba(29, 29, 31, 0.07);
+  }
+
+  &__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  &__header-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 0.75rem;
+    display: grid;
+    place-items: center;
+    background: $emerald-soft;
+    color: $emerald-dark;
+  }
+
+  &__activity-svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &__title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__close {
+    @include apple-glass(rgba(255, 255, 255, 0.9), $radius-pill);
+    width: 2.25rem;
+    height: 2.25rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  &__close-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  &__body {
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+  }
+
+  &__demo-btn {
+    @include glass-button-secondary;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    border-color: $accent-gold-border;
+    color: $accent-gold-dark;
+  }
+}
+
+.acceptance-banner {
+  @include apple-glass($emerald-soft, 1.25rem);
+  border-color: rgba(16, 185, 129, 0.35);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  &[data-acceptance='pending'] {
+    background: $amber-soft;
+    border-color: $accent-gold-border;
+
+    .acceptance-banner__icon,
+    .acceptance-banner__text {
+      color: $accent-gold-dark;
+    }
+  }
+
+  &[data-acceptance='rejected'] {
+    background: $danger-soft;
+    border-color: rgba(220, 38, 38, 0.28);
+
+    .acceptance-banner__icon,
+    .acceptance-banner__text {
+      color: $danger;
+    }
+  }
+
+  &__status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  &__icon {
+    width: 1.45rem;
+    height: 1.45rem;
+    color: $emerald-dark;
+    flex-shrink: 0;
+  }
+
+  &__kicker {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__text {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: $emerald-dark;
+  }
+
+  &__switcher {
+    @include segmented-track(3);
+    @include segmented-positions(2);
+
+    .segmented-thumb {
+      @include segmented-thumb(3);
+    }
+  }
+
+  &__switch-btn {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    padding: 0.38rem 0.3rem;
+    border-radius: $radius-pill;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $text-secondary;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+
+    &.is-active {
+      color: $text-primary;
+    }
+  }
+}
+
+.eta-card {
+  @include apple-glass(rgba(255, 255, 255, 0.82), 1.25rem);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  &__icon {
+    width: 1rem;
+    height: 1rem;
+    color: $accent-gold-dark;
+  }
+
+  &__label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $text-secondary;
+  }
+
+  &__clock-pill {
+    padding: 0.24rem 0.72rem;
+    border-radius: $radius-pill;
+    background: $accent-gold-soft;
+    color: $accent-gold-dark;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  &__timer-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__minutes {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+
+  &__live-clock {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: $accent-gold-dark;
+    padding: 0.25rem 0.75rem;
+    border-radius: $radius-pill;
+    background: rgba(255, 255, 255, 0.95);
+    border: 0.0625rem solid $accent-gold-border;
+  }
+
+  &__status-msg {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+}
+
+.progress-card {
+  @include apple-glass(rgba(255, 255, 255, 0.82), 1.25rem);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  &__title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: $text-primary;
+  }
+}
+
+.progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.45rem;
+  border-radius: 1rem;
+  background: rgba(29, 29, 31, 0.04);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.7);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+
+  &__dot {
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: $radius-pill;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    color: $text-muted;
+  }
+
+  &__icon {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: $text-muted;
+  }
+
+  &[data-step-state='done'] {
+    background: $emerald-soft;
+    border-color: rgba(16, 185, 129, 0.35);
+
+    .progress-step__dot {
+      background: $emerald;
+      color: #ffffff;
+    }
+
+    .progress-step__label {
+      color: $emerald-dark;
+      font-weight: 700;
+    }
+  }
+
+  &[data-step-state='current'] {
+    background: $accent-gold-soft;
+    border-color: $accent-gold-border;
+    transform: translateY(-0.12rem);
+
+    .progress-step__dot {
+      background: $accent-gold;
+      color: #ffffff;
+      box-shadow: 0 0.35rem 0.9rem rgba(217, 119, 6, 0.28);
+    }
+
+    .progress-step__label {
+      color: $accent-gold-dark;
+      font-weight: 800;
+    }
+  }
+}
+
+.tracker-summary {
+  @include apple-glass(rgba(255, 255, 255, 0.78), 1.15rem);
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: $text-secondary;
+
+    strong {
+      color: $text-primary;
+    }
+
+    &--total {
+      padding-top: 0.4rem;
+      margin-top: 0.2rem;
+      border-top: 0.0625rem solid rgba(29, 29, 31, 0.07);
+      font-size: 0.95rem;
+    }
+  }
+}
+
+.tracker-empty {
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+
+  &__icon-wrap {
+    @include apple-glass(rgba(255, 255, 255, 0.9), $radius-pill);
+    width: 4rem;
+    height: 4rem;
+    display: grid;
+    place-items: center;
+    color: $accent-gold;
+  }
+
+  &__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  &__title {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  &__desc {
+    font-size: 0.88rem;
+    color: $text-secondary;
+    max-width: 24rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  &__btn-primary {
+    @include glass-button-primary;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.86rem;
+  }
+
+  &__btn-secondary {
+    @include glass-button-secondary;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .tracker-modal {
+    &__header {
+      padding: 0.95rem 1rem;
+    }
+
+    &__title {
+      font-size: 0.98rem;
+    }
+
+    &__body {
+      padding: 1rem;
+    }
+
+    &__demo-btn {
+      font-size: 0.78rem;
+      padding: 0.56rem 0.9rem;
+      white-space: nowrap;
+    }
+  }
+
+  .acceptance-banner__text {
+    font-size: 0.84rem;
+  }
+
+  .eta-card {
+    &__minutes {
+      font-size: 1.25rem;
+    }
+
+    &__live-clock {
+      font-size: 0.96rem;
+    }
+  }
+}
+
+@media (max-width: 36rem) {
+  .progress-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
