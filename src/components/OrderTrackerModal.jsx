@@ -165,7 +165,7 @@ export default function OrderTrackerModal({ onNavigatePage }) {
                 role="radiogroup"
                 aria-label={t.tracker.acceptanceLabel}
               >
-                <span className="segmented-thumb" aria-hidden="true" />
+                <span className="segmented-thumb" role="presentation" aria-hidden="true" />
                 {ACCEPTANCE_KEYS.map((key) => {
                   const isActive = acceptanceStatus === key;
                   return (

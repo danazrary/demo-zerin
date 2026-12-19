@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import {
   CalendarCheck,
   Car,
@@ -24,15 +22,19 @@ import { useLanguage } from '../context/LanguageContext';
 import { HOME_SECTIONS, RESTAURANT_COORDS } from '../data/menuData';
 import {
   APPLE_EASE,
-  HERO_REVEAL,
   SECTION_REVEAL,
   STAGGER_CONTAINER,
   STAGGER_ITEM,
 } from '../utils/motionConfig';
 import './HomePage.scss';
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85';
+const LocationMap = lazy(() => import('./LocationMap'));
+
+const HERO_IMAGE_SMALL =
+  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=750&q=75';
+const HERO_IMAGE_LARGE =
+  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80';
+const HERO_IMAGE_SRCSET = `${HERO_IMAGE_SMALL} 750w, ${HERO_IMAGE_LARGE} 1200w`;
 
 const ABOUT_ICONS = {
   chef: ChefHat,
@@ -52,12 +54,40 @@ export default function HomePage({
   onActiveSectionChange,
   onNavigatePage,
   onScrollToSection,
+  forceLoadMap = false,
 }) {
   const { t } = useLanguage();
 
-  const mapContainerRef = useRef(null);
-  const mapInstanceRef = useRef(null);
-  const markerRef = useRef(null);
+  const [shouldLoadMap, setShouldLoadMap] = useState(forceLoadMap);
+  const mapSlotRef = useRef(null);
+
+  useEffect(() => {
+    if (forceLoadMap || activeSection === 'home-location') {
+      setShouldLoadMap(true);
+    }
+  }, [forceLoadMap, activeSection]);
+
+  useEffect(() => {
+    if (shouldLoadMap) return undefined;
+    const node = mapSlotRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   // Scroll-spy for the 5 Home sections
   useEffect(() => {
@@ -103,71 +133,6 @@ export default function HomePage({
     };
   }, [onActiveSectionChange]);
 
-  // Initialize Leaflet satellite map in #home-location
-  useEffect(() => {
-    const container = mapContainerRef.current;
-    if (!container || mapInstanceRef.current) return undefined;
-
-    const map = L.map(container, {
-      center: RESTAURANT_COORDS,
-      zoom: 16,
-      scrollWheelZoom: false,
-      zoomControl: true,
-    });
-
-    L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 19,
-        attribution: 'Esri World Imagery',
-      }
-    ).addTo(map);
-
-    L.tileLayer(
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-      {
-        maxZoom: 19,
-        attribution: 'Esri Reference Labels',
-      }
-    ).addTo(map);
-
-    const zerinIcon = L.divIcon({
-      className: 'zerin-map-pin',
-      html: '<span class="zerin-map-pin__ring"></span><span class="zerin-map-pin__core">Z</span>',
-      iconSize: [44, 44],
-      iconAnchor: [22, 22],
-      popupAnchor: [0, -24],
-    });
-
-    const marker = L.marker(RESTAURANT_COORDS, { icon: zerinIcon }).addTo(map);
-    mapInstanceRef.current = map;
-    markerRef.current = marker;
-
-    return () => {
-      map.remove();
-      mapInstanceRef.current = null;
-      markerRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    const marker = markerRef.current;
-    if (!marker) return;
-
-    const popupContent = document.createElement('div');
-    popupContent.className = 'zerin-map-popup';
-
-    const titleEl = document.createElement('strong');
-    titleEl.textContent = t.home.location.popupTitle;
-    const subEl = document.createElement('span');
-    subEl.textContent = t.home.location.popupSubtitle;
-
-    popupContent.appendChild(titleEl);
-    popupContent.appendChild(subEl);
-
-    marker.bindPopup(popupContent);
-  }, [t.home.location.popupTitle, t.home.location.popupSubtitle]);
-
   const handleScrollCueClick = () => {
     const currentIndex = HOME_SECTIONS.indexOf(activeSection);
     const nextIndex = Math.min(
@@ -185,7 +150,12 @@ export default function HomePage({
       {/* SECTION 1: HERO */}
       <section id="home-hero" className="home-hero">
         <div className="home-hero__grid">
-          <motion.div className="home-hero__content" {...HERO_REVEAL}>
+          <motion.div
+            className="home-hero__content"
+            initial={{ opacity: 1, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: APPLE_EASE }}
+          >
             <div className="home-hero__status-pill">
               <span className="home-hero__status-dot" aria-hidden="true" />
               <span>{t.home.hero.statusBadge}</span>
@@ -217,7 +187,10 @@ export default function HomePage({
               <button
                 type="button"
                 className="home-hero__btn-secondary"
-                onClick={() => onScrollToSection('home-location')}
+                onClick={() => {
+                  setShouldLoadMap(true);
+                  onScrollToSection('home-location');
+                }}
               >
                 <MapPin className="home-hero__btn-icon" />
                 <span>{t.home.hero.btnLocation}</span>
@@ -227,13 +200,19 @@ export default function HomePage({
 
           <motion.div
             className="home-hero__visual"
-            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: APPLE_EASE }}
+            initial={{ opacity: 1, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: APPLE_EASE }}
           >
             <div className="home-hero__image-frame">
               <img
-                src={HERO_IMAGE}
+                src={HERO_IMAGE_LARGE}
+                srcSet={HERO_IMAGE_SRCSET}
+                sizes="(max-width: 60rem) 92vw, 48vw"
+                width={1200}
+                height={800}
+                fetchpriority="high"
+                decoding="sync"
                 alt={t.home.hero.imageAlt}
                 className="home-hero__image"
               />
@@ -342,7 +321,7 @@ export default function HomePage({
               className="review-glass-card"
             >
               <div className="review-glass-card__top">
-                <div className="review-glass-card__stars" aria-label="5 stars">
+                <div className="review-glass-card__stars" role="img" aria-label="5 stars">
                   {[0, 1, 2, 3, 4].map((idx) => (
                     <Star
                       key={idx}
@@ -514,11 +493,31 @@ export default function HomePage({
             </a>
           </div>
 
-          <div
-            ref={mapContainerRef}
-            className="location-split-glass__map"
-            aria-label={t.home.location.cardTitle}
-          />
+          <div ref={mapSlotRef} className="location-split-glass__map">
+            {shouldLoadMap ? (
+              <Suspense
+                fallback={
+                  <div
+                    className="location-split-glass__map-placeholder"
+                    role="region"
+                    aria-label={t.home.location.cardTitle}
+                  />
+                }
+              >
+                <LocationMap
+                  popupTitle={t.home.location.popupTitle}
+                  popupSubtitle={t.home.location.popupSubtitle}
+                  ariaLabel={t.home.location.cardTitle}
+                />
+              </Suspense>
+            ) : (
+              <div
+                className="location-split-glass__map-placeholder"
+                role="region"
+                aria-label={t.home.location.cardTitle}
+              />
+            )}
+          </div>
         </div>
       </motion.section>
 

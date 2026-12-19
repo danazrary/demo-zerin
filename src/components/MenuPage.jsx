@@ -238,7 +238,7 @@ export default function MenuPage() {
           aria-label={t.menu.title}
           data-active-index={activeChapterIndex}
         >
-          <span className="segmented-thumb" aria-hidden="true" />
+                          <span className="segmented-thumb" role="presentation" aria-hidden="true" />
           {chapterTabs.map((tab) => {
             const isActive = tab.id === activeChapter;
             return (
@@ -435,8 +435,11 @@ export default function MenuPage() {
                         <img
                           src={dish.image}
                           alt={dishName}
+                          width={88}
+                          height={88}
                           className="menu-row__thumb"
                           loading="lazy"
+                          decoding="async"
                         />
 
                         <div className="menu-row__main">

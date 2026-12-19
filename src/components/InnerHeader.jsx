@@ -82,7 +82,7 @@ export default function InnerHeader({ activePage, onNavigatePage }) {
           role="tablist"
           aria-label="Page switcher"
         >
-          <span className="segmented-thumb" aria-hidden="true" />
+          <span className="segmented-thumb" role="presentation" aria-hidden="true" />
           <button
             type="button"
             role="tab"

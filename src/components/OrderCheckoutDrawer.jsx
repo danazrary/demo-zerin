@@ -151,7 +151,7 @@ export default function OrderCheckoutDrawer({ onNavigatePage }) {
             role="tablist"
             aria-label={t.checkout.title}
           >
-            <span className="segmented-thumb" aria-hidden="true" />
+            <span className="segmented-thumb" role="presentation" aria-hidden="true" />
             <button
               type="button"
               role="tab"
@@ -245,6 +245,10 @@ export default function OrderCheckoutDrawer({ onNavigatePage }) {
                       <img
                         src={item.dish.image}
                         alt={dishName}
+                        width={70}
+                        height={70}
+                        loading="lazy"
+                        decoding="async"
                         className="checkout-item__img"
                       />
                       <div className="checkout-item__info">
@@ -438,7 +442,7 @@ export default function OrderCheckoutDrawer({ onNavigatePage }) {
                       role="radiogroup"
                       aria-label={t.checkout.paymentLabel}
                     >
-                      <span className="segmented-thumb" aria-hidden="true" />
+                      <span className="segmented-thumb" role="presentation" aria-hidden="true" />
                       {PAYMENT_KEYS.map((methodKey) => {
                         const isActive = paymentMethod === methodKey;
                         return (

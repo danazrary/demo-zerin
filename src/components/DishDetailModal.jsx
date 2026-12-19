@@ -108,6 +108,10 @@ export default function DishDetailModal() {
           <img
             src={selectedDish.image}
             alt={dishName}
+            width={640}
+            height={400}
+            loading="lazy"
+            decoding="async"
             className="dish-detail-sheet__img"
           />
           <div className="dish-detail-sheet__metrics">
@@ -161,7 +165,7 @@ export default function DishDetailModal() {
               role="radiogroup"
               aria-label={t.dishDetail.sizeTitle}
             >
-              <span className="segmented-thumb" aria-hidden="true" />
+              <span className="segmented-thumb" role="presentation" aria-hidden="true" />
               {DISH_SIZES.map((size) => {
                 const isActive = size.id === sizeId;
                 const label = size.label[lang] || size.label['ku-sorani'];
@@ -244,6 +248,7 @@ export default function DishDetailModal() {
           <div className="dish-detail-sheet__footer">
             <div
               className="dish-detail-sheet__qty"
+              role="group"
               aria-label={t.dishDetail.quantity}
             >
               <button

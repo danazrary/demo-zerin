@@ -162,7 +162,7 @@ export const MENU_ITEMS = [
     prepTime: 15,
     calories: 640,
     popularity: 99,
-    image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'بۆ ٢ کەس',
       'ku-badini': 'بۆ ٢ کەسان',
@@ -195,7 +195,7 @@ export const MENU_ITEMS = [
     prepTime: 10,
     calories: 390,
     popularity: 88,
-    image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'تازە',
       'ku-badini': 'تازە',
@@ -228,7 +228,7 @@ export const MENU_ITEMS = [
     prepTime: 22,
     calories: 720,
     popularity: 98,
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'تایبەتی شێف',
       'ku-badini': 'تایبەتا شێفی',
@@ -261,7 +261,7 @@ export const MENU_ITEMS = [
     prepTime: 16,
     calories: 580,
     popularity: 92,
-    image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'کرێمی',
       'ku-badini': 'کرێمی',
@@ -294,7 +294,7 @@ export const MENU_ITEMS = [
     prepTime: 20,
     calories: 510,
     popularity: 90,
-    image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'دەریایی',
       'ku-badini': 'دەریایی',
@@ -327,7 +327,7 @@ export const MENU_ITEMS = [
     prepTime: 14,
     calories: 690,
     popularity: 96,
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'پڕفرۆشترین',
       'ku-badini': 'پڕفرۆشترین',
@@ -360,7 +360,7 @@ export const MENU_ITEMS = [
     prepTime: 15,
     calories: 620,
     popularity: 91,
-    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'فڕنی دار',
       'ku-badini': 'فڕنا دارێ',
@@ -393,7 +393,7 @@ export const MENU_ITEMS = [
     prepTime: 5,
     calories: 210,
     popularity: 97,
-    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'سارد و گەرم',
       'ku-badini': 'سار و گەرم',
@@ -426,7 +426,7 @@ export const MENU_ITEMS = [
     prepTime: 5,
     calories: 110,
     popularity: 89,
-    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'فێنککەرەوە',
       'ku-badini': 'فێنککەر',
@@ -459,7 +459,7 @@ export const MENU_ITEMS = [
     prepTime: 6,
     calories: 410,
     popularity: 93,
-    image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'دەستکرد',
       'ku-badini': 'دەستچێکری',
@@ -492,7 +492,7 @@ export const MENU_ITEMS = [
     prepTime: 6,
     calories: 380,
     popularity: 94,
-    image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=85',
+    image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=640&q=75',
     badge: {
       'ku-sorani': 'کلاسیک',
       'ku-badini': 'کلاسیک',

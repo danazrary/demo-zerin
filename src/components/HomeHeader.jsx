@@ -150,7 +150,7 @@ export default function HomeHeader({
               aria-label="Language switcher"
               data-active-index={activeLangIndex}
             >
-              <span className="segmented-thumb" aria-hidden="true" />
+              <span className="segmented-thumb" role="presentation" aria-hidden="true" />
               {languages.map((item) => {
                 const isActive = item.code === lang;
                 return (

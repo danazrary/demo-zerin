@@ -1,0 +1,77 @@
+@use '../styles/variables' as *;
+
+.location-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  border-radius: $radius-glass;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.zerin-map-pin {
+  background: transparent;
+  border: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-pill;
+    background: rgba(217, 119, 6, 0.26);
+    animation: zerinPinPulse 2s ease-out infinite;
+    will-change: transform, opacity;
+  }
+
+  &__core {
+    position: relative;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: $radius-pill;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, $accent-gold-light 0%, $accent-gold 60%, $accent-gold-dark 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 0.125rem solid #ffffff;
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.28);
+  }
+}
+
+.zerin-map-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: center;
+  padding: 0.15rem;
+
+  strong {
+    font-size: 0.9rem;
+    color: $text-primary;
+  }
+
+  span {
+    font-size: 0.78rem;
+    color: $text-secondary;
+  }
+}
+
+@keyframes zerinPinPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 60rem) {
+  .location-map-canvas {
+    min-height: 19rem;
+  }
+}

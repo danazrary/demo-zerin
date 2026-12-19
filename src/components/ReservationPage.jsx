@@ -153,7 +153,7 @@ export default function ReservationPage() {
               role="radiogroup"
               aria-label={t.reservation.zoneLabel}
             >
-              <span className="segmented-thumb" aria-hidden="true" />
+              <span className="segmented-thumb" role="presentation" aria-hidden="true" />
               {ZONES.map((item) => {
                 const IconComp = item.icon;
                 const isActive = item.id === zone;
@@ -278,7 +278,7 @@ export default function ReservationPage() {
               role="radiogroup"
               aria-label={t.reservation.occasionLabel}
             >
-              <span className="segmented-thumb" aria-hidden="true" />
+              <span className="segmented-thumb" role="presentation" aria-hidden="true" />
               {OCCASIONS.map((occ) => {
                 const IconComp = OCCASION_ICONS[occ] || Sparkles;
                 const isActive = occ === occasion;
